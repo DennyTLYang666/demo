@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>八德・鶯歌 廠房出租整理</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#eef1f2;--card:#fff;--ink:#1b2a33;--mute:#5d6d77;--line:#d3dadd;--acc:#0e6f63;--accbg:#d9efeb;--warn:#9a4a07;--warnbg:#fbeedd;--no:#7b8790}
+@media(prefers-color-scheme:dark){:root{--bg:#12191d;--card:#1a242a;--ink:#e6edf0;--mute:#97a6af;--line:#2b3a42;--acc:#4cc2b0;--accbg:#173a35;--warn:#f0b36b;--warnbg:#3a2a16;--no:#7f8f98}}
+*{box-sizing:border-box}html{scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Noto Sans TC",system-ui,sans-serif}
+header{padding:22px 16px 6px;max-width:1100px;margin:auto}
+h1{margin:0;font-size:22px}header p{margin:4px 0 0;color:var(--mute);font-size:13px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav div{max-width:1100px;margin:auto;display:flex;gap:4px;overflow-x:auto;padding:8px 12px}
+nav button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 14px;border-radius:6px;font:inherit;font-size:14px;cursor:pointer}
+nav button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+nav button:focus-visible,a:focus-visible,tr:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+main{max-width:1100px;margin:auto;padding:16px}
+.panel[hidden]{display:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.stat b{display:block;font-size:20px}.stat span{color:var(--mute);font-size:12.5px}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:860px;font-size:14px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;white-space:nowrap}
+th{font-size:12.5px;color:var(--mute);font-weight:500;cursor:pointer;user-select:none}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--accbg)}
+td img{width:72px;height:46px;object-fit:cover;border-radius:4px;display:block;background:var(--line)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12.5px;border:1px solid var(--line);color:var(--no)}
+.pill.y{background:var(--accbg);color:var(--acc);border-color:transparent;font-weight:700}
+.pill.q{background:var(--warnbg);color:var(--warn);border-color:transparent}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.ph{width:100%;aspect-ratio:73/46;object-fit:cover;border-radius:8px;background:var(--line);display:block}
+.cap{font-size:12px;color:var(--mute);margin-top:4px}
+h2{font-size:19px;margin:0 0 2px}.sub{color:var(--mute);margin:0 0 10px}
+.price{font-size:26px;font-weight:700}.price small{font-size:13px;font-weight:400;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:14px 0}
+.grid div{background:var(--card);padding:9px 12px}.grid span{display:block;font-size:12px;color:var(--mute)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-bottom:12px}
+.box h3{margin:0 0 4px;font-size:15px}.box ul{margin:0;padding-left:18px}
+.warn{background:var(--warnbg);border-color:transparent;color:var(--warn)}
+iframe{width:100%;height:260px;border:1px solid var(--line);border-radius:8px}
+footer{max-width:1100px;margin:auto;padding:8px 16px 40px;color:var(--mute);font-size:12.5px}
+</style></head><body>
+<header><h1>八德・鶯歌 廠房出租整理</h1><p>共 8 筆（八德區 6、鶯歌區 2）。已去識別化：不含仲介姓名、電話、公司與 LINE。</p></header>
+<nav><div role="tablist" id="tabs"></div></nav>
+<main id="main"></main>
+<footer>資料來自 591 刊登頁，整理時間 2026-12-01；租金、坪數以刊登為準，登記與用途以謄本、使照及主管機關為準。位置為約略座標（取至小數第 3 位）。照片為刊登圖，部分刊登註明為示意圖。</footer>
+<script>
+const D=[
+{id:"F01",rid:"22401325",area:"桃園市八德區",road:"大湳交流道旁",title:"門面佳・挑高5米 RC 廠房（有天車）",rent:156000,ping:230,land:null,floor:"整棟 / 2F",zone:"工業區（丁種工業區）",landtype:null,type:"工廠",struct:"鋼筋混凝土",deposit:"面議",term:"最短 2 年",fac:"可",co:"可",part:"視具體情況",tags:["近捷運","挑高5米","有天車","門面佳"],feat:["挑高約 5 米，附天車","門面條件佳，近大湳交流道"],near:"鶯桃福德站約 20m；藍世界水族寵物城約 221m；農會約 125m；周邊有速食與小吃",lat:24.9667,lng:121.3301,img:"2026/11/24/179550974699718702.jpg",photos:1,warn:[]},
+{id:"F02",rid:"22210823",area:"桃園市八德區",road:"後庄街 33 巷",title:"雙面臨路・全新整理透天廠房",rent:200000,ping:266.29,land:null,floor:"1F / 2F",zone:"一般農業區",landtype:"丁種建築用地",type:"工廠",struct:"鋼筋混凝土",deposit:"面議",term:"最短 1 年",fac:"可",co:"可",part:"可隔間",tags:["雙面臨路","可隔間","三相220V"],feat:["分別臨約 7m、8m 道路，大面寬","1F 作業空間、2F 可作辦公室／會議室","三相 220V 電力","鄰近大湳交流道，近市區生活圈"],near:"後庄街 26 巷站約 66m；元茂五金大賣場約 751m；周邊有小吃與零食店",lat:24.9571,lng:121.3242,img:"2026/10/20/179248243915183707.jpg",photos:4,warn:["分區為「一般農業區」、地類為丁建，刊登稱『可依法申請』廠登，仍須依法規審查"]},
+{id:"F03",rid:"22357093",area:"桃園市八德區",road:"台一線",title:"近八德重劃區・甲建店面廠",rent:148000,ping:345,land:null,floor:"整棟 / 2F",zone:"特定農業區",landtype:"甲種建築用地、農牧用地",type:"工廠",struct:"未標示",deposit:"2 個月",term:"最短 1 年",fac:"未列",co:"可",part:"視具體情況",tags:["臨8米路","有使照","店面效應"],feat:["正路邊，具店面效應","備有腹地，方便上下貨","臨 8 米路，有使照可公司登記"],near:"建國大勤街口站約 206m；藝墅天地站約 231m；餐飲約 237m",lat:24.9469,lng:121.2912,img:"2026/11/16/179480705289824407.jpg",photos:3,warn:["登記欄僅列「公司登記」，未列工廠登記"]},
+{id:"F04",rid:"22015964",area:"桃園市八德區",road:"台一線（30米路）",title:"30米台一線・乙工廠房（正三角窗）",rent:236000,ping:468,land:null,floor:"整棟 / 3F",zone:"工業區（乙種工業區）",landtype:null,type:"工廠",struct:"鋼筋混凝土",deposit:"面議",term:"最短 1 年",fac:"可",co:"可",part:"視具體情況",tags:["三角窗","臨30米路","店面效應"],feat:["臨路約 30 米、正三角窗邊間、地形方正","挑高約 2.9 米，一般用電","可設廠亦可開店，具店面效應","未來台鐵紅線捷運站、國道 1・2 號交通便利"],near:"建國大勤街口站約 168m；餐飲約 104m",lat:24.9462,lng:121.2906,img:"2026/03/17/177373342091270200.jpg",photos:1,warn:["禁用行業：污染性行業、噪音行業","刊登註明照片為示意圖，非現場標的物照片","權狀登記坪數約 468.15 坪；刊登時間較早（2026/03）"]},
+{id:"F05",rid:"22278602",area:"桃園市八德區",road:"後庄街",title:"後庄街廠房（標題稱丁種工業用地）",rent:200000,ping:354.76,land:null,floor:"整棟 / 2F",zone:"未填寫",landtype:"標題稱丁種工業用地",type:"工廠",struct:"未標示",deposit:"2 個月",term:"最短 1 年",fac:"暫不確定",co:"暫不確定",part:"視具體情況",tags:["15張照片","近生活圈"],feat:["位於大湳生活圈，周邊有製造業聚集","刊登適合傳統製造、精密加工、電子、倉儲物流"],near:"陸光活動中心站約 118m；華泰購物約 160m；周邊餐飲密集",lat:24.9618,lng:121.2984,img:"2026/11/02/179361834391449005.jpg",photos:15,warn:["使用分區未填、登記暫不確定，需向房東／地政確認","說明文字偏向置產／買賣用語，建議再確認為出租"]},
+{id:"F06",rid:"22292672",area:"桃園市八德區",road:"興豐路",title:"全新鋼構廠（有腹地可停車）",rent:230000,ping:250,land:200,floor:"整棟 / 3F",zone:"未填寫",landtype:null,type:"工廠",struct:"鋼構",deposit:"面議",term:"最短 1 年",fac:"未列",co:"可",part:"視具體情況",tags:["全新鋼構","地形方正","有腹地"],feat:["建坪 250 坪（權狀＋增建）、地坪 200 坪","近交流道、易招工、地形方正","有腹地好停車"],near:"更寮腳站約 21m；立即購五金百貨約 117m；自由聯盟超市約 185m",lat:24.9314,lng:121.2968,img:"2026/11/04/179379940056955702.jpg",photos:1,warn:["刊登註明圖片為其他物件或網路轉載，僅供示意","坪數含增建，登記坪數以謄本為準"]},
+{id:"F07",rid:"22246672",area:"新北市鶯歌區",road:"鶯歌系統交流道旁",title:"近鳳鳴車站・單層合法廠房（有空壓機、大電）",rent:100000,ping:300,land:null,floor:"整棟 / 1F",zone:"其他使用區",landtype:null,type:"工廠",struct:"混合結構",deposit:"面議",term:"最短 1 年",fac:"未列",co:"可",part:"可隔間",tags:["單層","滴水7.5米","單面卸貨","消防完善"],feat:["單層挑高鋼構，滴水 7.5 米，合法消防設施","附空壓機、大電（依標題）","單面卸貨","近鳳鳴重劃區、龜山工業區，易招募"],near:"三鶯路 47 號站約 81m；客家文化園區站約 180m",lat:24.9419,lng:121.3576,img:"2025/11/25/176406200005559005.jpg",photos:4,warn:["禁用行業：污染性行業、化工行業","刊登時間較早（2025/11），請確認是否仍在租"]},
+{id:"F08",rid:"22085599",area:"新北市鶯歌區",road:"中正三路",title:"俗稱鐵厝・倉庫／挑高廠（大車可入）",rent:120000,ping:300,land:null,floor:"整棟 / 1F",zone:"未填寫",landtype:null,type:"倉庫",struct:"未標示",deposit:"2 個月",term:"最短 1 年",fac:"未列",co:"未列",part:"未標示",tags:["大車可入","挑高","倉庫型"],feat:["適合工廠／倉庫，挑高、大車可進"],near:"三口坡站約 66m；周邊有小吃與便當店",lat:24.9381,lng:121.3328,img:"2026/11/27/179575033677378107.jpg",photos:1,warn:["產權登記「未辦理」（建物可能未保存登記）","登記欄未標示，廠登／公司登記皆需另行確認","刊登說明空白，由代理人刊登"]}
+];
+
+const IMG=p=>"https://img1.591.com.tw/house/"+p+"!730x460.water2.jpg";
+const $=(s,r=document)=>r.querySelector(s), fmt=n=>n.toLocaleString("en-US");
+D.forEach(d=>d.pp=Math.round(d.rent/d.ping));
+const pill=v=>`<span class="pill ${v==="可"?"y":v==="暫不確定"?"q":""}">${v}</span>`;
+const img=(d,c)=>`<img ${c?`class="${c}"`:""} src="${IMG(d.img)}" alt="${d.id} 外觀" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">`;
+let sortKey="id",asc=true;
+function overview(){
+ const r=D.map(d=>d.rent),pp=D.map(d=>d.pp),ok=D.filter(d=>d.fac==="可").length;
+ const rows=[...D].sort((a,b)=>(a[sortKey]>b[sortKey]?1:-1)*(asc?1:-1)).map(d=>`<tr tabindex="0" data-go="${d.id}"><td>${img(d)}</td><td><b>${d.id}</b></td><td>${d.area.replace("桃園市","").replace("新北市","")}・${d.road}</td><td class="num">${fmt(d.rent)}</td><td class="num">${d.ping}</td><td class="num">${d.pp}</td><td>${d.land?d.land+" 坪":"未揭露"}</td><td>${d.zone}</td><td>${pill(d.fac)}</td><td>${pill(d.co)}</td><td>${d.floor}</td></tr>`).join("");
+ const H=[["id","ID"],["area","位置"],["rent","租金/月"],["ping","使用坪"],["pp","元/坪"],["land","土地坪"],["zone","使用分區"],["fac","廠登"],["co","公司登記"],["floor","樓層"]];
+ const th=H.map(([k,t])=>`<th data-s="${k}">${t}${sortKey===k?(asc?" ▲":" ▼"):""}</th>`);
+ th.splice(0,0,"<th>照片</th>");
+ return `<div class="stats"><div class="stat"><b>${D.length} 筆</b><span>物件數</span></div><div class="stat"><b>${fmt(Math.min(...r))}–${fmt(Math.max(...r))}</b><span>月租範圍（元）</span></div><div class="stat"><b>${Math.min(...pp)}–${Math.max(...pp)}</b><span>元/坪/月</span></div><div class="stat"><b>${ok} 筆</b><span>刊登註明可工廠登記</span></div></div>
+ <div class="wrap"><table><thead><tr>${th.join("")}</tr></thead><tbody>${rows}</tbody></table></div>
+ <p class="cap">點欄位標題可排序，點列可開啟該物件頁籤。「未列」＝刊登未標示該項登記；元/坪＝月租÷使用坪數。</p>`}
+function detail(d){
+ const g=(k,v)=>`<div><span>${k}</span>${v}</div>`;
+ const w=d.warn.length?`<div class="box warn"><h3>需再確認</h3><ul>${d.warn.map(x=>`<li>${x}</li>`).join("")}</ul></div>`:"";
+ return `<div class="hero"><div>${img(d,"ph")}<div class="cap">刊登共 ${d.photos} 張照片，此處僅顯示封面。</div></div>
+ <div><h2>${d.id}　${d.title}</h2><p class="sub">${d.area}・${d.road}</p>
+ <div class="price">${fmt(d.rent)} <small>元/月（約 ${d.pp} 元/坪）</small></div>
+ <p>${d.tags.map(t=>`<span class="pill">${t}</span>`).join(" ")}</p>
+ <p>廠登 ${pill(d.fac)}　公司登記 ${pill(d.co)}</p></div></div>
+ <div class="grid">${g("使用坪數",d.ping+" 坪")}${g("土地坪數",d.land?d.land+" 坪":"刊登未揭露")}${g("樓層",d.floor)}${g("使用分區",d.zone)}${g("使用地類別",d.landtype||"未標示")}${g("型態",d.type)}${g("結構",d.struct)}${g("押金",d.deposit)}${g("最短租期",d.term)}${g("隔間",d.part)}</div>
+ ${w}<div class="box"><h3>特色</h3><ul>${d.feat.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+ <div class="box"><h3>周邊配套</h3>${d.near}</div>
+ <iframe loading="lazy" title="${d.id} 約略位置" src="https://maps.google.com/maps?q=${d.lat},${d.lng}&z=15&output=embed"></iframe>`}
+const tabs=$("#tabs"),main=$("#main");
+const T=[["ov","總表"],...D.map(d=>[d.id,d.id])];
+tabs.innerHTML=T.map(([k,t])=>`<button role="tab" data-k="${k}">${t}</button>`).join("");
+main.innerHTML=T.map(([k])=>`<section class="panel" id="p-${k}" hidden></section>`).join("");
+function show(k){
+ if(!T.some(t=>t[0]===k))k="ov";
+ tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.k===k));
+ main.querySelectorAll(".panel").forEach(p=>p.hidden=p.id!=="p-"+k);
+ const p=$("#p-"+k);if(k==="ov")p.innerHTML=overview();else if(!p.innerHTML)p.innerHTML=detail(D.find(d=>d.id===k));
+ try{history.replaceState(null,"",k==="ov"?"#":"#"+k)}catch(e){}
+}
+tabs.onclick=e=>{const b=e.target.closest("button");if(b)show(b.dataset.k)};
+main.onclick=e=>{const s=e.target.closest("[data-s]");if(s){asc=sortKey===s.dataset.s?!asc:true;sortKey=s.dataset.s;show("ov");return}const r=e.target.closest("[data-go]");if(r){show(r.dataset.go);scrollTo(0,0)}};
+main.onkeydown=e=>{if(e.key==="Enter"){const r=e.target.closest("[data-go]");if(r)show(r.dataset.go)}};
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+show(location.hash.slice(1)||"ov");
+</script></body></html>
